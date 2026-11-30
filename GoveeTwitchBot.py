@@ -13,7 +13,7 @@ except ImportError:
         'pip',
         'install',
         '--upgrade',
-        'twitchio'
+        'twitchio<3'
     ])
     importlib.invalidate_caches()
 
@@ -22,7 +22,7 @@ except ImportError:
     except ImportError as error:
         raise RuntimeError(
             'TwitchIO could not be imported after installation. '
-            f'Run "{sys.executable} -m pip install --upgrade twitchio" manually.'
+            f'Run "{sys.executable} -m pip install --upgrade "twitchio<3"" manually.'
         ) from error
 
 import requests
