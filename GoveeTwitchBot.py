@@ -1,4 +1,30 @@
-from twitchio.ext import commands
+import importlib
+import subprocess
+import sys
+
+try:
+    from twitchio.ext import commands
+except ImportError:
+    # Install with the interpreter that is running this bot, so TwitchIO lands
+    # in the same environment instead of a different Python/pip installation.
+    subprocess.check_call([
+        sys.executable,
+        '-m',
+        'pip',
+        'install',
+        '--upgrade',
+        'twitchio'
+    ])
+    importlib.invalidate_caches()
+
+    try:
+        from twitchio.ext import commands
+    except ImportError as error:
+        raise RuntimeError(
+            'TwitchIO could not be imported after installation. '
+            f'Run "{sys.executable} -m pip install --upgrade twitchio" manually.'
+        ) from error
+
 import requests
 import time
 from typing import List, Dict
