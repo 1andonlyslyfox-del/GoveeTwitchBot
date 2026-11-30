@@ -69,7 +69,7 @@ class GoveeTwitchBot(commands.Bot):
             token=TWITCH_CONFIG['token'],
             prefix=TWITCH_CONFIG['prefix'],
             initial_channels=TWITCH_CONFIG['initial_channels']
-        )
+        ) #type:ignore
         self.admin_users = [user.lower() for user in TWITCH_CONFIG['admin_users']]
         self.commands_enabled = True  # Controls whether commands are active
         self.last_command_time = {}   # For user cooldowns
@@ -210,6 +210,7 @@ class GoveeTwitchBot(commands.Bot):
                 await ctx.send(f'🎨 All lights set to {color_name}!')
 
     # Generate all color commands dynamically
+    @staticmethod
     def create_color_command(color_name, rgb):
         async def cmd(self, ctx):
             await self.set_color(ctx, color_name, rgb)
